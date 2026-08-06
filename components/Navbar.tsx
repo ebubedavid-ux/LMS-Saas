@@ -1,7 +1,13 @@
-import Link from 'next/link'
-import React from 'react'
-import Image from 'next/image'
-import NavItems from './NavItems'
+import Link from "next/link";
+import React from "react";
+import Image from "next/image";
+import NavItems from "./NavItems";
+import {
+  SignInButton,
+  UserButton,
+  SignedIn,
+  SignedOut,
+} from "@clerk/nextjs";
 
 const Navbar = () => {
   return (
@@ -20,7 +26,16 @@ const Navbar = () => {
 
       <div className="flex items-center gap-8">
         <NavItems/>
-        <p>Sign In</p>
+
+        <SignedOut>
+  <SignInButton mode="redirect">
+    Sign in
+  </SignInButton>
+</SignedOut>
+
+<SignedIn>
+  <UserButton />
+</SignedIn>
       </div>
     </nav>
   )
